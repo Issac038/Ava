@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Text Ava</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="phone">
+      <header class="chat-header">
+        <div class="avatar" aria-hidden="true">A</div>
+        <div class="who">
+          <h1>Ava</h1>
+          <p id="status">online</p>
+        </div>
+        <button id="newChat" class="icon-btn" title="New chat" aria-label="Start a new chat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
+      </header>
+
+      <main id="thread" class="thread">
+        <div id="setup" class="setup" hidden>
+          <h2>One quick setup</h2>
+          <p>The app needs an API key. It stays on the server — never in the browser.</p>
+          <ol>
+            <li>Create one at <a href="https://freebuff.com/account/api" target="_blank" rel="noreferrer">freebuff.com/account/api</a></li>
+            <li>Add it to <code>.env</code> as <code>OPENAI_API_KEY=…</code></li>
+            <li>Restart with <code>bun run dev</code></li>
+          </ol>
+        </div>
+
+        <div id="log" class="log"></div>
+
+        <div id="empty" class="empty">
+          <p class="empty-hi">Hi 👋</p>
+          <p>Say hi to Ava. She'll ask your name and just chat.</p>
+          <div class="chips">
+            <button class="chip" type="button">hey!</button>
+            <button class="chip" type="button">how's your day going?</button>
+          </div>
+        </div>
+      </main>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="Text Ava…" enterkeyhint="send" aria-label="Message"></textarea>
+        <button id="send" class="send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
